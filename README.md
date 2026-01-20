@@ -43,13 +43,13 @@ python embedding.py
 ```
 
 This will:
-1. Train each method (Word2Vec, Doc2Vec, FIAT, MATE, FATE)
+1. Train each method (CITE, Doc2Vec, FIAT, MATE, FATE)
 2. Run through the full hyperparameter grid
 3. Save embeddings as `.npy` files in `embeddings/{dataset}/`
 
 Options:
 - `--dataset NAME` - Process only one dataset
-- `--method NAME` - Use only one method (word2vec, doc2vec_dm, doc2vec_dbow, fiat, mate, fate)
+- `--method NAME` - Use only one method (cite, doc2vec_dm, doc2vec_dbow, fiat, mate, fate)
 - `--force` - Regenerate even if files exist
 
 Output: `embeddings/{dataset}/{method}_vs{size}_mc{mincount}_neg{negative}.npy`
@@ -83,11 +83,11 @@ Options:
 
 | Method  | Type     | Description                              |
 |---------|----------|------------------------------------------|
-| Word2Vec| Baseline | Mean of item embeddings                  |
+| CITE    | Baseline | Mean of item embeddings                  |
 | Doc2Vec | Baseline | PV-DM and PV-DBOW                        |
-| Fiat    | Custom   | Doc2Vec extension with CUDA              |
-| Mate    | Custom   | Doc2Vec extension with metadata (CUDA)   |
-| Fate    | Custom   | Attention-based over Word2Vec            |
+| FIAT    | Custom   | Doc2Vec extension with CUDA              |
+| MATE    | Custom   | Doc2Vec extension with metadata (CUDA)   |
+| FATE    | Custom   | Attention-based over Word2Vec            |
 
 ## Hyperparameter Grid
 
